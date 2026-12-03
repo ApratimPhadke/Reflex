@@ -8,6 +8,11 @@ MG995R stall torque at 5 V (class value 0.86 N*m): tension available 47 N  -> st
 same spool radius: tension 94 N but travel only 28.8 mm (not enough to close the hand)
 radius doubled to 36.7 mm for the same travel: tension 47 N again (a gear trades force for travel; servo work over 180 deg = 2.71 J)
 work needed to close (about 60% of peak x travel) 2.88 J
+== SENSITIVITY of the tension margin (stall, 5 V) ==
+  straw friction mu=0.05: need 35 N -> margin 1.34   (half the passive joint torque: 26 N)
+  straw friction mu=0.10: need 47 N -> margin 1.01   (half the passive joint torque: 34 N)
+  straw friction mu=0.20: need 83 N -> margin 0.56   (half the passive joint torque: 61 N)
+  need without any straw friction 26 N -> margin 1.79
      cuff_shell         1 solid(s),    50.08 cm3
      cuff_liner         1 solid(s),    71.28 cm3
      cuff_screws       10 solid(s),     0.96 cm3
@@ -55,7 +60,3 @@ work needed to close (about 60% of peak x travel) 2.88 J
      cord_main          1 solid(s),     0.02 cm3
      inserts           22 solid(s),     0.57 cm3
 Constructability checks: 209 passed, 0 failed
-
-real	1m18.852s
-user	2m10.956s
-sys	0m0.849s

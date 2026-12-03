@@ -172,6 +172,12 @@ def print_drive():
     print(f"same spool radius: tension {q['gear_same_r_F']:.0f} N but travel only {q['gear_same_r_travel']:.1f} mm (not enough to close the hand)")
     print(f"radius doubled to {q['gear_same_travel_r']:.1f} mm for the same travel: tension {q['F_avail_5v']:.0f} N again (a gear trades force for travel; servo work over 180 deg = {q['work_avail_J']:.2f} J)")
     print(f"work needed to close (about 60% of peak x travel) {q['work_need_J']:.2f} J")
+    base = q["F_need_N"] / q["friction"]
+    print("== SENSITIVITY of the tension margin (stall, 5 V) ==")
+    for mu in (0.05, 0.1, 0.2):
+        fr = exp(mu * q["wrap_rad"])
+        print(f"  straw friction mu={mu:.2f}: need {base * fr:.0f} N -> margin {q['F_avail_5v'] / (base * fr):.2f}   (half the passive joint torque: {0.5 * (base - 4 * PARAMS['band_force']) * fr + 4 * PARAMS['band_force'] * fr:.0f} N)")
+    print(f"  need without any straw friction {base:.0f} N -> margin {q['F_avail_5v'] / base:.2f}")
     return q
 
 
@@ -936,6 +942,34 @@ def check(params=None, verbose=True):
     return ok, bad
 
 
+
+# ------------------------------------------------------------------ optional 1:2 gear stage (printed, not in the assembly)
+def spur_gear(z, m=1.0, width=8.0, bore=6.4, backlash=0.1):
+    """Spur gear, module m, z teeth, trapezoid teeth with a 20 deg flank angle (a printable approximation of the involute)."""
+    b = _B()
+    rp, rr, rt = z * m / 2.0, z * m / 2.0 - 1.25 * m, z * m / 2.0 + m
+    half_p = (pi / (2.0 * z)) - backlash / (2.0 * rp)            # half tooth angle at the pitch circle
+    flank = 0.364                                                 # tan(20 deg)
+    pts = []
+    for i in range(z):
+        a0 = 2 * pi * i / z
+        hr = half_p + (rp - rr) * flank / rr                      # half angle at the root
+        ht = max(half_p - (rt - rp) * flank / rp, 0.05)           # half angle at the tip
+        pts += [(rr * cos(a0 - hr), rr * sin(a0 - hr)), (rt * cos(a0 - ht), rt * sin(a0 - ht)),
+                (rt * cos(a0 + ht), rt * sin(a0 + ht)), (rr * cos(a0 + hr), rr * sin(a0 + hr))]
+    with b.BuildPart() as bp:
+        with b.BuildSketch(b.Plane.XY):
+            b.Polygon(*pts, align=None)
+            b.Circle(bore / 2, mode=b.Mode.SUBTRACT)
+        b.extrude(amount=width)
+    return bp.part
+
+
+def gear_stage():
+    """20T servo gear (on the horn) and 40T spool gear (1:2 reduction), module 1, centre distance 30.2 mm"""
+    return {"gear_servo_20t": spur_gear(20), "gear_spool_40t": spur_gear(40)}
+
+
 def export(out=None):
     from build123d import Compound, export_step, export_stl
     import copy
@@ -950,6 +984,9 @@ def export(out=None):
         export_step(C[k], str(out / "step" / f"glove-{k.replace('_', '-')}.step"))
         export_stl(C[k], str(out / "stl" / f"glove-{k.replace('_', '-')}.stl"), tolerance=0.05, angular_tolerance=0.3)
     export_stl(asm, str(out / "stl" / "rehab-glove-assembly.stl"), tolerance=0.1, angular_tolerance=0.4)
+    for k, g in gear_stage().items():
+        export_step(g, str(out / "step" / f"glove-{k.replace('_', '-')}-optional.step"))
+        export_stl(g, str(out / "stl" / f"glove-{k.replace('_', '-')}-optional.stl"), tolerance=0.05, angular_tolerance=0.3)
     return m
 
 
