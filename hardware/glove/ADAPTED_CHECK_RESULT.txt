@@ -1,0 +1,61 @@
+== DRIVE (direct, single groove spool) ==
+cord travel needed per finger (max of 4)  54.7 mm (MCP 80 + PIP 100 deg x cord height)
+travel incl. 3 mm slack            57.7 mm  ->  spool effective radius r = 18.35 mm (travel = pi*r)
+tension needed at the spool (assumed relaxed-hand torques, bands, friction x3.18): 83 N
+MG995R stall torque at 5 V (class value 0.86 N*m): tension available 47 N  -> stall margin 0.56
+  continuous (50% of stall) 24 N -> margin 0.28;   at 6 V (0.98 N*m): 53 N
+== OPTIONAL 1:2 GEAR STAGE (20T servo gear, 40T spool gear, module 1) ==
+same spool radius: tension 94 N but travel only 28.8 mm (not enough to close the hand)
+radius doubled to 36.7 mm for the same travel: tension 47 N again (a gear trades force for travel; servo work over 180 deg = 2.71 J)
+work needed to close (about 60% of peak x travel) 2.88 J
+     cuff_shell         1 solid(s),    50.08 cm3
+     cuff_liner         1 solid(s),    71.28 cm3
+     cuff_screws       10 solid(s),     0.96 cm3
+     straps             2 solid(s),    35.95 cm3
+     brain_base         1 solid(s),    62.49 cm3
+     brain_lid          1 solid(s),    16.58 cm3
+     cells              2 solid(s),    34.57 cm3
+     bucks              2 solid(s),    21.67 cm3
+     bms                1 solid(s),     2.73 cm3
+     fuse_holder        1 solid(s),     1.49 cm3
+     power_switch       1 solid(s),     0.45 cm3
+     status_led         1 solid(s),     0.14 cm3
+     raspberry_pi       1 solid(s),    21.23 cm3
+     pi_heatsink        1 solid(s),     1.18 cm3
+     lid_screws        12 solid(s),     1.19 cm3
+     motor_base         1 solid(s),    71.58 cm3
+     motor_lid          1 solid(s),     9.24 cm3
+     estop              1 solid(s),     8.50 cm3
+     nose_cover         1 solid(s),     4.52 cm3
+     servo              1 solid(s),    31.50 cm3
+     horn               1 solid(s),     0.88 cm3
+     servo_screws       4 solid(s),     0.69 cm3
+     ina219             1 solid(s),     2.73 cm3
+     spool              1 solid(s),    10.80 cm3
+     whiffle_main       1 solid(s),     2.52 cm3
+     whiffle_small      2 solid(s),     1.78 cm3
+     whiffle_pins       2 solid(s),     0.18 cm3
+     cable_channel      1 solid(s),     1.21 cm3
+     cable              1 solid(s),     0.14 cm3
+     glove              1 solid(s),    51.18 cm3
+     dorsal_plate       1 solid(s),     8.11 cm3
+     mpu_hand           1 solid(s),     1.01 cm3
+     palmar_plate       1 solid(s),     9.24 cm3
+     straws             2 solid(s),     8.15 cm3
+     clip_straws        4 solid(s),     0.80 cm3
+     finger_cuffs       8 solid(s),    20.03 cm3
+     cuff_liners       16 solid(s),     6.72 cm3
+     thimbles           4 solid(s),     6.91 cm3
+     thimble_liners     8 solid(s),     3.58 cm3
+     tendons            4 solid(s),     0.27 cm3
+     tab_straws         8 solid(s),     1.20 cm3
+     mpu_index          1 solid(s),     1.01 cm3
+     rubber_bands       4 solid(s),     0.31 cm3
+     thumb_spacer       1 solid(s),     3.10 cm3
+     cord_main          1 solid(s),     0.02 cm3
+     inserts           22 solid(s),     0.57 cm3
+Constructability checks: 209 passed, 0 failed
+
+real	1m18.852s
+user	2m10.956s
+sys	0m0.849s
