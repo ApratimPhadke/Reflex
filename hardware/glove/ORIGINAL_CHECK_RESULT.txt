@@ -1,0 +1,48 @@
+     cuff_shell         1 solid(s),    40.89 cm3
+     cuff_liner         1 solid(s),    57.73 cm3
+     cuff_screws        6 solid(s),     0.58 cm3
+     straps             2 solid(s),    34.77 cm3
+     pack_base          1 solid(s),    80.89 cm3
+     gearmotors         2 solid(s),    69.91 cm3
+     motor_screws       4 solid(s),     0.31 cm3
+     spools             2 solid(s),     2.79 cm3
+     idlers             4 solid(s),     1.14 cm3
+     idler_pins         4 solid(s),     0.22 cm3
+     cells              2 solid(s),    34.57 cm3
+     tray               1 solid(s),     5.30 cm3
+     bms                1 solid(s),     2.24 cm3
+     controller         1 solid(s),     1.89 cm3
+     drivers            2 solid(s),     2.40 cm3
+     charger            1 solid(s),     1.29 cm3
+     tray_screws        4 solid(s),     0.07 cm3
+     regulator          1 solid(s),     0.82 cm3
+     pack_lid           1 solid(s),    24.88 cm3
+     lid_screws         4 solid(s),     0.40 cm3
+     estop              1 solid(s),     8.50 cm3
+     anchor_body        1 solid(s),    73.37 cm3
+     gate               1 solid(s),     4.88 cm3
+     cover              1 solid(s),    17.99 cm3
+     pucks              4 solid(s),     1.14 cm3
+     cover_screws       4 solid(s),     0.64 cm3
+     inserts           18 solid(s),     0.47 cm3
+     balance_pulleys    4 solid(s),     0.69 cm3
+     balance_pins       4 solid(s),     0.18 cm3
+     couplings          8 solid(s),     2.91 cm3
+     slack_springs      4 solid(s),     0.10 cm3
+     anchor_screws      4 solid(s),     0.51 cm3
+     glove              1 solid(s),    50.03 cm3
+     dorsal_plate       1 solid(s),     9.87 cm3
+     palmar_plate       1 solid(s),     7.50 cm3
+     sheaths            8 solid(s),     9.82 cm3
+     finger_cuffs       8 solid(s),    17.95 cm3
+     cuff_liners       16 solid(s),     8.35 cm3
+     thimbles           4 solid(s),     8.48 cm3
+     thimble_liners     8 solid(s),     4.98 cm3
+     tendons            8 solid(s),     1.32 cm3
+     stop_beads         8 solid(s),     0.09 cm3
+     thumb_spacer       1 solid(s),     3.33 cm3
+Constructability checks: 203 passed, 0 failed
+
+real	1m2.104s
+user	1m55.713s
+sys	0m0.880s
